@@ -10,6 +10,8 @@ import stockOutRoute from './routes/stockOutRoute.js';
 import authRouter from './routes/authRoute.js';
 import adminRouter from './routes/adminsRoute.js'
 import clientRoute from './routes/ClientsRoute.js';
+import expenseRoute from './routes/expenseRoute.js';
+import cashInfoRoute from './routes/cashInfoRoute.js';
 const app = express();
 app.use(express.json());
 app.use(cors());
@@ -22,6 +24,8 @@ app.use('/stockout', stockOutRoute);
 app.use('/admins', adminRouter)
 app.use('/auth',authRouter)
 app.use('/clients', clientRoute);
+app.use('/expenses', expenseRoute);
+app.use('/cashinfo', cashInfoRoute);
 app.get('/', (req, res) => {
   res.send('Hello World!');
 });
