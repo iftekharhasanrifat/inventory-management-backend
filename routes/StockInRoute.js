@@ -180,7 +180,7 @@ router.put('/:id', async (request, response) => {
     const newFinalPrice = parseFloat((newTotalCost / newQty).toFixed(2));
 
     // Step 2: Handle rod quantity if this is a transformation (e.g. fittings from rod)
-    if (existingStockIn.Category.toLowerCase() === 'fittings') {
+    if (existingStockIn.Category.toLowerCase() === 'haru') {
       const sourceItem = await Item.findOne({ Company: existingStockIn.Company, Category: 'rod' });
 
       if (!sourceItem) {
@@ -363,7 +363,7 @@ router.delete('/:id', async (request, response) => {
     });
 
     // Step 5: If this was a transformation, return the rod quantity
-    if (Category.toLowerCase() === 'fittings') {
+    if (Category.toLowerCase() === 'haru') {
       const rodItem = await Item.findOne({ Company, Category: 'rod' });
 
       if (!rodItem) {
