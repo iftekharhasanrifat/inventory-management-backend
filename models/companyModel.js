@@ -7,8 +7,11 @@ const companySchema = mongoose.Schema(
             required:true,
             unique:true,
             lowercase:true,
+        },
+         totalDue: {
+            type: Number,
+            default: 0,
         }
-        
     },
     {
         timestamps:true

@@ -1,5 +1,6 @@
 import express from 'express';
 import {Company} from '../models/companyModel.js';
+import { SupplierLedger } from '../models/SupplierLedger.js';
 
 const router = express.Router();
 
@@ -60,6 +61,7 @@ router.post('/', async (request, response) => {
 router.put('/:id', async (request, response) => {
     try {
         const companyName = request.body.Name?.trim();
+        const totalDue = request.body.totalDue;
         const company = await Company.findById(request.params.id);
         if (!company) {
             return response.status(404).send({ message: 'Company not found' });
@@ -72,9 +74,17 @@ router.put('/:id', async (request, response) => {
         if (isExist) {
             return response.status(400).send({ message: 'Company name already exists' });
         }
+        
+        if (totalDue < 0) {
+            return response.status(400).send({ message: 'Total due cannot be negative' });
+        }
 
+        if (totalDue === undefined) {
+            return response.status(400).send({ message: 'Please enter a valid total due' });
+        }
         const updatedCompanyData = {
             Name: companyName,
+            totalDue: totalDue
         };
         
         const updatedCompany = await Company.findByIdAndUpdate(
@@ -86,6 +96,18 @@ router.put('/:id', async (request, response) => {
     } catch (error) {
         return response.status(500).send({ message: error.message });
     }
+});
+router.get('/ledger/:id', async (req, res) => {
+  try {
+    const company = await Company.findOne({ _id: req.params.id });
+    if (!company) return res.status(404).json({ message: 'Company not found' });
+    const ledger = await SupplierLedger.find({ companyId: req.params.id }).sort({ date: 1 });
+    if (!ledger) return res.status(404).json({ message: 'Ledger not found' });
+
+    res.status(200).json({ company, ledger });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 });
 
 // delete request to delete a company

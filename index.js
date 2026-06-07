@@ -12,10 +12,12 @@ import adminRouter from './routes/adminsRoute.js'
 import clientRoute from './routes/ClientsRoute.js';
 import expenseRoute from './routes/expenseRoute.js';
 import cashInfoRoute from './routes/cashInfoRoute.js';
+import supplierLedgerRoutes from './routes/SupplierLedgerRoutes.js';
+
 const app = express();
 app.use(express.json());
 app.use(cors());
-
+app.use('/supplierledger', supplierLedgerRoutes);
 app.use('/categories', categoryRoute);
 app.use('/companies', companyRoute);
 app.use('/items', itemRoute);

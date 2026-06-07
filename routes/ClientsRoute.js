@@ -90,7 +90,7 @@ router.post('/payment', async (req, res) => {
       clientId: client._id,
       type: 'payment',
       amount,
-      description: description || 'Payment received',
+      description:description ||`Payment received : ${amount}`,
       date: date || new Date()
     });
 
@@ -114,7 +114,7 @@ router.post('/advance', async (req, res) => {
       clientId: client._id,
       type: 'advance',
       amount,
-      description: description || 'advance received',
+      description: description || `Advance received : ${amount}`,
       date: date || new Date()
     });
 

@@ -33,49 +33,7 @@ router.get('/:id', async (request, response) => {
 });
 
 // // post request to add a new stock out item
-// router.post('/', async (request, response) => {
-//     try {
-//         const itemId = request.body.ItemId;
-//         const item = await Item.findById(itemId);
-//         console.log(item);
-//         if (item.Quantity<request.body.Quantity) {
-//             return response.status(400).send({ message: 'Insufficient stock' });
-//         }
 
-//         const updatedItemData = {
-//             Quantity: item.Quantity - request.body.Quantity,
-//         };
-
-//         const buyingPrice = item.BuyingPrice * request.body.Quantity;
-//         const sellingPrice = request.body.SellingPricePerUnit * request.body.Quantity;
-//         const labourCost = request.body.LabourCostPerUnit * request.body.Quantity;
-//         const hospitality = request.body.Hospitality;
-//         const newItem = {
-//             Name: request.body.Name,
-//             Company: request.body.Company,
-//             Category: request.body.Category,
-//             Quantity: request.body.Quantity,   
-//             BuyingPricePerUnit: item.BuyingPrice,
-//             SellingPricePerUnit: request.body.SellingPricePerUnit,
-//             LabourCostPerUnit: request.body.LabourCostPerUnit,
-//             Hospitality: request.body.Hospitality || 0,
-//             Date: request.body.Date,
-//             Profit: parseFloat((sellingPrice - (buyingPrice + labourCost + hospitality)).toFixed(2)),
-//             ClientName: request.body.ClientName,
-//             ClientPhone: request.body.ClientPhone,
-//         };
-
-//         const stockOutItem = await StockOut.create(newItem);
-//         const updatedItem = await Item.findByIdAndUpdate(
-//             itemId,
-//             updatedItemData,
-//             { new: true }
-//         );
-//         return response.status(201).send(stockOutItem);
-//     } catch (error) {
-//         return response.status(500).send({ message: error.message });
-//     }
-// });
 router.post('/', async (request, response) => {
   try {
     const itemId = request.body.ItemId;
@@ -144,62 +102,6 @@ router.post('/', async (request, response) => {
 
 // put request to update a stock out item
 
-// router.put('/:id', async (request, response) => {
-//     try {
-//         const stockOutId = request.params.id;
-//         const updatedQuantity = request.body.Quantity;
-
-//         // Find existing StockOut entry
-//         const existingStockOut = await StockOut.findById(stockOutId);
-//         if (!existingStockOut) {
-//             return response.status(404).send({ message: 'StockOut item not found' });
-//         }
-
-//         // Find the corresponding item
-//         const item = await Item.findOne({ Name: existingStockOut.Name });
-//         if (!item) {
-//             return response.status(404).send({ message: 'Item not found' });
-//         }
-
-//         // Revert previous stock out
-//         item.Quantity += existingStockOut.Quantity;
-
-//         // Check if new quantity can be deducted
-//         if (item.Quantity < updatedQuantity) {
-//             return response.status(400).send({ message: 'Insufficient stock for update' });
-//         }
-
-//         // Deduct the new quantity
-//         item.Quantity -= updatedQuantity;
-
-//         // Save updated item quantity
-//         await item.save();
-
-//         const buyingPrice = item.BuyingPrice * updatedQuantity;
-//         const sellingPrice = request.body.SellingPricePerUnit * updatedQuantity;
-//         const labourCost = request.body.LabourCostPerUnit * updatedQuantity;
-//         const hospitality = request.body.Hospitality || 0;
-
-//         const updatedStockOut = await StockOut.findByIdAndUpdate(
-//             stockOutId,
-//             {
-//                 Quantity: updatedQuantity,
-//                 SellingPricePerUnit: request.body.SellingPricePerUnit,
-//                 LabourCostPerUnit: request.body.LabourCostPerUnit,
-//                 Hospitality: hospitality,
-//                 Date: request.body.Date,
-//                 Profit: sellingPrice - (buyingPrice + labourCost + hospitality),
-//                 ClientName: request.body.ClientName,
-//                 ClientPhone: request.body.ClientPhone,
-//             },
-//             { new: true }
-//         );
-
-//         return response.status(200).send(updatedStockOut);
-//     } catch (error) {
-//         return response.status(500).send({ message: error.message });
-//     }
-// });
 router.put('/:id', async (request, response) => {
   try {
     const stockOutId = request.params.id;
@@ -291,32 +193,7 @@ router.put('/:id', async (request, response) => {
 });
 
 
-// delete request to delete a stock out item
-// router.delete('/:id', async (request, response) => {
-//     try {
-//         const stockOutItem = await StockOut.findById(request.params.id);
-//         if (!stockOutItem) {
-//             return response.status(404).send({ message: 'Stock out item not found' });
-//         }
 
-//         // Find the associated item
-//         const item = await Item.findOne({ Name: stockOutItem.Name });
-//         if (!item) {
-//             return response.status(404).send({ message: 'Associated item not found' });
-//         }
-
-//         // Restore the stock
-//         const updatedQty = item.Quantity + stockOutItem.Quantity;
-//         await Item.findByIdAndUpdate(item._id, { Quantity: updatedQty });
-
-//         // Delete the stock out record
-//         await StockOut.findByIdAndDelete(request.params.id);
-
-//         return response.status(200).send({ message: 'Stock out item deleted and quantity restored' });
-//     } catch (error) {
-//         return response.status(500).send({ message: error.message });
-//     }
-// });
 router.delete('/:id', async (req, res) => {
   try {
     const stockOutId = req.params.id;
