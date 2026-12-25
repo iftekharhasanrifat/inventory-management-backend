@@ -31,14 +31,22 @@ app.use('/cashinfo', cashInfoRoute);
 app.get('/', (req, res) => {
   res.send('Hello World!');
 });
+// Connect to MongoDB without blocking the app export
+mongoose
+  .connect(mongoDBURL)
+  .then(() => {
+    console.log('Connected to MongoDB');
+  })
+  .catch((error) => {
+    console.error('MongoDB connection error:', error);
+  });
 
-mongoose.connect(mongoDBURL)
-.then(() => {
-  console.log('Connected to MongoDB');
+// Only run app.listen() when developing locally
+if (process.env.NODE_ENV !== 'production') {
   app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
   });
-})
-.catch((error) => {
-    console.log('Error:', error);
-});
+}
+
+// REQUIRED for Vercel with ES Modules ("import"):
+export default app;
